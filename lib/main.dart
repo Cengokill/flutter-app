@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 void main() {
-  runApp(const MyApp(appTitle: "Les widgets basiques"));
+  runApp(const MyApp(appTitle: "Burger Queen"));
 }
 
 class MyApp extends StatelessWidget {
@@ -17,7 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: appTitle,
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.orange),
+        colorScheme: .fromSeed(seedColor: Colors.pinkAccent),
         useMaterial3: true,
       ),
       darkTheme: .dark(useMaterial3: true),
@@ -28,40 +26,66 @@ class MyApp extends StatelessWidget {
 
 class MyHomePage extends StatelessWidget {
   final String title;
-
   const MyHomePage({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blue,
       appBar: AppBar(
-        title: Text(title),
-        leading: const Icon(Icons.home),
-        actions: const [Icon(Icons.person), Icon(Icons.access_time)],
-        bottom: PreferredSize(
-          preferredSize: Size.fromHeight(24),
-          child: Text("Salut"),
-        ),
-        backgroundColor: Colors.lightBlueAccent,
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
-        elevation: 8,
-      ),
-      body: Column(
-        mainAxisAlignment: .spaceEvenly,
-        children: [
-          const Text("Texte exemple"),
-          const Divider(
-            height: 28,
-            indent: 12,
-            endIndent: 12,
-            color: Colors.black,
+        leading: const Icon(Icons.token),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: Icon(Icons.account_circle_rounded),
           ),
-          const Spacer(flex: 3),
-          Container(color: Colors.red, height: 32),
-          const Icon(Icons.add_a_photo, color: Colors.orange),
-          const Spacer(flex: 2),
         ],
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 0),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Container(
+                color: Theme.of(context).colorScheme.inversePrimary,
+                height: 150,
+                child: Center(
+                  child: Card(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 12,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisSize: .min,
+                        mainAxisAlignment: .start,
+                        children: [
+                          const Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Icon(Icons.location_on),
+                              SizedBox(width: 8),
+                              Text(
+                                "Mon restaurant le plus proche",
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Spacer(),
+                              Text("4 km"),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
